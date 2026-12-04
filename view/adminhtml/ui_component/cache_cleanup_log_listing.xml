@@ -18,6 +18,7 @@
             </storageConfig>
             <updateUrl path="mui/index/render"/>
         </settings>
+        <aclResource>Magento_Backend::cache</aclResource>
         <dataProvider class="MageSuite\Cache\Ui\Component\Listing\CleanupLog\DataProvider" name="cache_cleanup_log_listing_data_source">
             <settings>
                 <requestFieldName>id</requestFieldName>
