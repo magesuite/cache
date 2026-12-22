@@ -1,6 +1,11 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
+        <product_performance>
+            <cache>
+                <enable_layout_handle_for_entity>1</enable_layout_handle_for_entity>
+            </cache>
+        </product_performance>
         <system>
             <cache_cleanup_debugger>
                 <is_logging_enabled>0</is_logging_enabled>
