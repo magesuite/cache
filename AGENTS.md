@@ -12,7 +12,7 @@
   - `Magento_CacheInvalidate`: Varnish purge of the `search_ajax_suggest` tag
   - `Magento_Search`: the plugin on the search suggest controller
   - `Magento_Inventory`, `Magento_InventoryCache`, `Magento_Catalog`: the configurable cache flush plugin
-- Admin config: Advanced > System, group `system/cache_cleanup_debugger`; MageSuite section `product_performance`, group `cache` (the section itself comes from `magesuite-performance-product`)
+- Admin config: Advanced > System, groups `system/cache_cleanup_debugger` (Cache Cleanup Debugger) and `system/cache` (Entity Layout Handles); the latter retains config path `product_performance/cache/enable_layout_handle_for_entity`
 - ACL: none of its own; both admin controllers use `Magento_Backend::cache`
 - Config reader: `Helper/Configuration.php`
 - Used by: `creativestyle/magesuite-reindex-and-cache-clear-notification` requires this package in `composer.json` (no code reference found)
@@ -68,11 +68,11 @@ Tooling around Magento's cache: flushing the cache by tag from the CLI (`cache:c
 
 - Why: handles like `catalog_product_view_id_{ID}` create a separate layout cache entry per entity and fill Redis
 - Entry: `Plugin/Framework/View/Result/Page/RemoveEntityCache.php`, around `\Magento\Framework\View\Result\Page::addPageLayoutHandles()`, `etc/frontend/di.xml`, sortOrder 10
-- Config: `product_performance/cache/enable_layout_handle_for_entity`, no default in `config.xml`, so effectively `0` (handles removed)
+- Config: `product_performance/cache/enable_layout_handle_for_entity`, default `1` in `config.xml` (handles enabled); set to `0` to remove entity-specific handles
 - Logic:
   - calls with `$entitySpecific = true` are skipped completely, including their base handle; type and attribute set handles stay
 - Gotchas:
-  - layout files bound to an entity ID or SKU (`catalog_product_view_id_*`, `catalog_product_view_sku_*`, `catalog_category_view_id_*`, `cms_page_view_id_*`) do not apply unless the option is enabled
+  - layout files bound to an entity ID or SKU (`catalog_product_view_id_*`, `catalog_product_view_sku_*`, `catalog_category_view_id_*`, `cms_page_view_id_*`) apply by default; setting the option to No prevents them from applying
   - the ticket asked to keep handles matching `widget_instance_page` paths; the code does not
 
 ### 5. Search Ajax Suggest cache type (IPET-2230)
